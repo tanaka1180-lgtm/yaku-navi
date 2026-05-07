@@ -27,8 +27,8 @@ function MedicineCard({ medicine }: { medicine: Medicine }) {
         aria-expanded={open}
       >
         <div className="flex-1 min-w-0">
-          <h3 className="text-lg font-bold text-gray-900 leading-snug">{medicine.name}</h3>
-          <p className="text-sm text-gray-500 mt-1">{medicine.usage}</p>
+          <h3 className="text-xl font-bold text-gray-900 leading-snug">{medicine.name}</h3>
+          <p className="text-base text-gray-500 mt-1">{medicine.usage}</p>
           {/* Quick-glance tags */}
           <div className="flex flex-wrap gap-1.5 mt-2">
             <span className="bg-blue-100 text-blue-800 text-xs px-2.5 py-0.5 rounded-full font-medium">
@@ -191,13 +191,13 @@ function CategorySection({ category }: { category: Category }) {
         className="w-full text-left p-5 flex items-center gap-4 hover:brightness-95 transition-all"
         aria-expanded={open}
       >
-        <div className={`w-14 h-14 rounded-2xl ${colorMap[category.id] ?? "bg-gray-400"} flex items-center justify-center flex-shrink-0 shadow-sm`}>
-          <span className="text-3xl">{category.icon}</span>
+        <div className={`w-16 h-16 rounded-2xl ${colorMap[category.id] ?? "bg-gray-400"} flex items-center justify-center flex-shrink-0 shadow-sm`}>
+          <span className="text-4xl">{category.icon}</span>
         </div>
         <div className="flex-1">
           <h2 className="text-2xl font-bold text-gray-900">{category.name}</h2>
-          <p className="text-gray-600 text-sm mt-0.5">{category.description}</p>
-          <p className="text-gray-500 text-xs mt-1">{category.medicines.length}種類の薬情報</p>
+          <p className="text-gray-600 text-base mt-0.5">{category.description}</p>
+          <p className="text-gray-500 text-sm mt-1">{category.medicines.length}種類の薬情報</p>
         </div>
         <span className={`text-gray-500 text-3xl flex-shrink-0 transition-transform duration-200 ${open ? "rotate-90" : ""}`}>›</span>
       </button>
@@ -217,16 +217,16 @@ export default function SymptomsPage() {
   return (
     <div className="max-w-2xl mx-auto px-4 py-6">
       <div className="mb-6">
-        <h1 className="text-3xl font-bold text-gray-900 mb-2">症状から探す</h1>
-        <p className="text-gray-600">
+        <h1 className="text-4xl font-bold text-gray-900 mb-2">症状から探す</h1>
+        <p className="text-lg text-gray-600">
           カテゴリをタップすると薬の詳細情報が表示されます
         </p>
       </div>
 
       {/* Legend */}
       <div className="bg-white rounded-2xl border border-gray-200 p-4 mb-5">
-        <p className="text-xs font-bold text-gray-500 mb-2">各薬に含まれる情報</p>
-        <div className="grid grid-cols-2 gap-x-4 gap-y-1.5 text-xs text-gray-600">
+        <p className="text-sm font-bold text-gray-500 mb-2">各薬に含まれる情報</p>
+        <div className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm text-gray-600">
           <span>🏷️ 代表的な商品名</span>
           <span>💴 価格の目安</span>
           <span>🏪 どこで買えるか</span>
@@ -245,7 +245,7 @@ export default function SymptomsPage() {
       </div>
 
       <div className="mt-8 bg-blue-50 border border-blue-200 rounded-2xl p-5">
-        <p className="text-blue-800 text-sm leading-relaxed">
+        <p className="text-blue-800 text-base leading-relaxed">
           <strong>💊 商品名について</strong><br />
           記載されている商品名はあくまで代表的な例です。同じ成分でも複数のメーカーから販売されています。
           薬局で薬剤師に「〇〇の成分が入った薬をください」と相談するのが最も確実です。

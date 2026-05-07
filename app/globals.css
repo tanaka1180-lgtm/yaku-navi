@@ -8,21 +8,36 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --font-sans: var(--font-noto-sans-jp), "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Meiryo", "Yu Gothic", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Meiryo", "Yu Gothic", sans-serif;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.7;
   -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
-/* Large tap targets for mobile / elderly users */
-button {
-  min-height: 48px;
+/* タップハイライト非表示（ネイティブアプリっぽく） */
+* {
+  -webkit-tap-highlight-color: transparent;
 }
 
-/* Smooth scrolling */
-html {
-  scroll-behavior: smooth;
+/* 全タッチ要素の最小タップ領域 44px（Appleガイドライン準拠） */
+button,
+a,
+[role="button"] {
+  min-height: 44px;
+}
+
+/* ボトムナビ分の余白（iPhoneホームバーのsafe area込み） */
+.pb-safe {
+  padding-bottom: calc(5rem + env(safe-area-inset-bottom));
 }

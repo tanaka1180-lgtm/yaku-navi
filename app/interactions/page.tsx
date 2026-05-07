@@ -45,17 +45,17 @@ function InteractionCard({ item }: { item: Interaction }) {
         <div className="space-y-3">
           <div>
             <p className="text-sm font-bold text-gray-600 mb-1">どんな影響があるか</p>
-            <p className="text-gray-900">{item.effect}</p>
+            <p className="text-base text-gray-900 leading-relaxed">{item.effect}</p>
           </div>
 
           <div className="bg-white bg-opacity-60 rounded-lg p-3">
             <p className="text-sm font-bold text-gray-600 mb-1">なぜ起こるか（仕組み）</p>
-            <p className="text-sm text-gray-700">{item.mechanism}</p>
+            <p className="text-base text-gray-700 leading-relaxed">{item.mechanism}</p>
           </div>
 
           <div className="bg-white rounded-lg border border-gray-200 p-3">
             <p className="text-sm font-bold text-gray-700 mb-1">💡 アドバイス</p>
-            <p className="text-sm text-gray-800 leading-relaxed">{item.advice}</p>
+            <p className="text-base text-gray-800 leading-relaxed">{item.advice}</p>
           </div>
         </div>
       </div>
@@ -100,22 +100,22 @@ function InteractionsContent() {
   return (
     <div className="max-w-2xl mx-auto px-4 py-6">
       <div className="mb-6">
-        <h1 className="text-3xl font-bold text-gray-900 mb-2">相互作用チェック</h1>
-        <p className="text-gray-600">
-          食べ物や薬の名前を入力して危険な組み合わせを確認できます
+        <h1 className="text-4xl font-bold text-gray-900 mb-2">相互作用チェック</h1>
+        <p className="text-lg text-gray-600">
+          食べ物や薬の名前を入力して<br className="sm:hidden" />危険な組み合わせを確認できます
         </p>
       </div>
 
       {/* Search Input */}
       <div className="mb-4">
         <div className="relative">
-          <span className="absolute left-4 top-1/2 -translate-y-1/2 text-xl">🔍</span>
+          <span className="absolute left-4 top-1/2 -translate-y-1/2 text-2xl">🔍</span>
           <input
             type="text"
             value={query}
             onChange={(e) => handleSearch(e.target.value)}
             placeholder="例：グレープフルーツ、納豆、アルコール..."
-            className="w-full pl-12 pr-4 py-4 text-lg rounded-2xl border-2 border-gray-300 focus:border-blue-500 focus:outline-none bg-white shadow-sm"
+            className="w-full pl-14 pr-12 py-5 text-lg rounded-2xl border-2 border-gray-300 focus:border-blue-500 focus:outline-none bg-white shadow-sm"
           />
           {query && (
             <button
@@ -130,19 +130,19 @@ function InteractionsContent() {
 
       {/* Quick Search Buttons */}
       <div className="mb-6">
-        <p className="text-sm text-gray-500 mb-2">よく調べられるキーワード：</p>
+        <p className="text-base text-gray-500 mb-3">よく調べられるキーワード：</p>
         <div className="flex flex-wrap gap-2">
           {quickSearches.map(({ label, icon }) => (
             <button
               key={label}
               onClick={() => handleSearch(label)}
-              className={`flex items-center gap-1.5 px-4 py-2 rounded-full border-2 text-sm font-medium transition-all ${
+              className={`flex items-center gap-2 px-4 py-3 rounded-full border-2 text-base font-medium transition-all ${
                 query === label
                   ? "bg-blue-600 border-blue-600 text-white"
                   : "bg-white border-gray-200 text-gray-700 hover:border-blue-300 hover:bg-blue-50"
               }`}
             >
-              <span>{icon}</span>
+              <span className="text-xl">{icon}</span>
               <span>{label}</span>
             </button>
           ))}
@@ -154,7 +154,7 @@ function InteractionsContent() {
         <div className="mb-6">
           {results.length > 0 ? (
             <>
-              <p className="text-gray-600 mb-3">
+              <p className="text-lg text-gray-600 mb-3">
                 <strong>{results.length}件</strong>の相互作用が見つかりました
               </p>
               <div className="space-y-4">
@@ -165,9 +165,9 @@ function InteractionsContent() {
             </>
           ) : (
             <div className="bg-green-50 border border-green-200 rounded-2xl p-6 text-center">
-              <div className="text-4xl mb-3">✅</div>
-              <p className="text-green-800 font-bold text-lg mb-1">該当なし</p>
-              <p className="text-green-700 text-sm">
+              <div className="text-5xl mb-3">✅</div>
+              <p className="text-green-800 font-bold text-xl mb-2">該当なし</p>
+              <p className="text-green-700 text-base leading-relaxed">
                 「{query}」に関する主要な相互作用はデータにありませんでした。<br />
                 ただし、すべての相互作用を網羅しているわけではありません。<br />
                 心配な場合は薬剤師にご相談ください。
