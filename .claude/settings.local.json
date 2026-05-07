@@ -16,7 +16,11 @@
       "Bash(sw_vers --productVersion)",
       "Bash(export PATH=\"/tmp/gh-cli/gh_2.70.0_macOS_arm64/bin:$PATH\")",
       "Bash(git init *)",
-      "Bash(git add *)"
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(gh repo *)",
+      "Bash(/tmp/vercel-cli/node_modules/.bin/vercel *)",
+      "Bash(git push *)"
     ]
   }
 }
